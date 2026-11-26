@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Whytab</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="wt-body">
+<!--wt:begin-->
+<div class="wt-root" id="wt-root">
+  <svg class="wt-sprite" aria-hidden="true" width="0" height="0">
+    <defs>
+      <symbol id="wt-i-search" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="5.3"/><path d="M13.1 13.1 17 17"/></g></symbol>
+      <symbol id="wt-i-typed" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 4c2 0 3.5.6 3.5 2v8c0 1.4-1.5 2-3.5 2M13.5 4c-2 0-3.5.6-3.5 2M13.5 16c-2 0-3.5-.6-3.5-2M8 10h4"/></g></symbol>
+      <symbol id="wt-i-bookmark" viewBox="0 0 20 20"><path d="M6 3.5h8v13l-4-3.3-4 3.3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="wt-i-external" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4.5H4v11.5h11.5v-4.5"/><path d="M11.5 3.5h5v5M16.5 3.5 9.5 10.5"/></g></symbol>
+      <symbol id="wt-i-page" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3h6l3 3v11h-9z"/><path d="M11.5 3v3.2h3"/></g></symbol>
+      <symbol id="wt-i-gap" viewBox="0 0 20 20"><g fill="currentColor"><circle cx="10" cy="4.5" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="15.5" r="1.5"/></g></symbol>
+      <symbol id="wt-i-settings" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6.5h4M11 6.5h6M3 13.5h8M15 13.5h2"/><circle cx="9" cy="6.5" r="2"/><circle cx="13" cy="13.5" r="2"/></g></symbol>
+      <symbol id="wt-i-close" viewBox="0 0 20 20"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="wt-i-chev" viewBox="0 0 20 20"><path d="M8 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="wt-i-back" viewBox="0 0 20 20"><path d="M12 5l-5 5 5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="wt-i-shelf" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16.5h15"/><path d="M4.5 16V7h3v9M8.5 16V4h3v12"/><path d="M12.7 8.3l2.8-.9 2.2 8.3"/></g></symbol>
+      <symbol id="wt-i-reopen" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 11a6 6 0 1 0 1.6-5.2"/><path d="M4 3.5v3.8h3.8"/></g></symbol>
+      <symbol id="wt-i-trash" viewBox="0 0 20 20"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h12M8 6V4h4v2M6 6l.7 10.5h6.6L14 6"/></g></symbol>
+      <symbol id="wt-i-note" viewBox="0 0 20 20"><path d="M4 16l.9-3.4L13.2 4.3l2.5 2.5-8.3 8.3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+      <symbol id="wt-i-check" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="wt-head">
+    <svg class="wt-logo" viewBox="0 0 128 128" aria-hidden="true">
+      <rect width="128" height="128" rx="29" fill="#2B5BFF"/>
+      <path d="M41 50a23 23 0 1 1 39.5 16C71 75.5 64 78 64 91" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="41" cy="50" r="11.5" fill="#fff"/><circle cx="41" cy="50" r="5" fill="#2B5BFF"/>
+      <circle cx="64" cy="109" r="9" fill="#FFD23F"/>
+    </svg>
+    <h1 class="wt-word">Whytab</h1>
+    <span class="wt-total" id="wt-total"></span>
+    <button class="wt-iconbtn" id="wt-open-settings" type="button" aria-label="Settings"><svg><use href="#wt-i-settings"/></svg></button>
+  </header>
+
+  <main class="wt-main" id="wt-main">
+    <section class="wt-now" id="wt-now" aria-labelledby="wt-now-h">
+      <h2 class="wt-h" id="wt-now-h">Why this tab is open</h2>
+      <p class="wt-why" id="wt-why"></p>
+      <ol class="wt-route" id="wt-route"></ol>
+      <label class="wt-note">
+        <svg aria-hidden="true"><use href="#wt-i-note"/></svg>
+        <input id="wt-note" type="text" maxlength="200" placeholder="Add your own reason (optional)" autocomplete="off">
+        <span class="wt-saved" id="wt-saved" aria-live="polite"></span>
+      </label>
+    </section>
+
+    <section class="wt-block" aria-labelledby="wt-trails-h">
+      <h2 class="wt-h" id="wt-trails-h">Open trails</h2>
+      <ul class="wt-trails" id="wt-trails"></ul>
+    </section>
+
+    <section class="wt-block" id="wt-shelf-block" aria-labelledby="wt-shelf-h" hidden>
+      <h2 class="wt-h" id="wt-shelf-h">Shelf</h2>
+      <ul class="wt-shelf" id="wt-shelf"></ul>
+    </section>
+  </main>
+
+  <aside class="wt-settings" id="wt-settings" aria-label="Settings" inert>
+    <header class="wt-head">
+      <button class="wt-iconbtn" id="wt-close-settings" type="button" aria-label="Back"><svg><use href="#wt-i-back"/></svg></button>
+      <h2 class="wt-word">Settings</h2>
+    </header>
+    <div class="wt-set-body">
+      <label class="wt-row-set">
+        <span><b>Whisper when I return to an old tab</b><small>A small card on the page reminds you why it is open.</small></span>
+        <input class="wt-switch" id="wt-set-whisper" type="checkbox">
+      </label>
+      <label class="wt-row-set">
+        <span><b>A tab counts as old after</b><small>Also marks old tabs in amber in the list.</small></span>
+        <select id="wt-set-stale">
+          <option value="1">1 hour</option><option value="4">4 hours</option><option value="12">12 hours</option>
+          <option value="24">1 day</option><option value="72">3 days</option>
+        </select>
+      </label>
+      <label class="wt-row-set">
+        <span><b>Show the tab’s age on the toolbar icon</b><small>Appears once a tab has been open for a day.</small></span>
+        <input class="wt-switch" id="wt-set-badge" type="checkbox">
+      </label>
+      <div class="wt-row-set wt-danger">
+        <span><b>Forget everything</b><small>Erases all trails, notes and the shelf. Open tabs stay open.</small></span>
+        <button class="wt-btn wt-btn-ghost" id="wt-forget" type="button">Forget</button>
+      </div>
+      <p class="wt-private">Everything Whytab records stays in this browser profile. It makes no network requests and has no account.</p>
+    </div>
+  </aside>
+
+  <div class="wt-toast" id="wt-toast" role="status" aria-live="polite"></div>
+</div>
+<!--wt:end-->
+<script type="module" src="popup.js"></script>
+</body>
+</html>
